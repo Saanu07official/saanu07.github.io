@@ -1,28 +1,37 @@
-let isHindi = false;
+const text = [
+  "Content Creator",
+  "Tech & AI Videos",
+  "YouTuber | Digital Creator"
+];
 
+let index = 0;
+let char = 0;
+
+function typeEffect() {
+  if (char < text[index].length) {
+    document.getElementById("typing").innerHTML += text[index].charAt(char);
+    char++;
+    setTimeout(typeEffect, 80);
+  } else {
+    setTimeout(() => {
+      char = 0;
+      index = (index + 1) % text.length;
+      document.getElementById("typing").innerHTML = "";
+      typeEffect();
+    }, 1500);
+  }
+}
+typeEffect();
+
+let hindi = false;
 function toggleLang() {
-    isHindi = !isHindi;
-
-    document.getElementById("heroTitle").innerHTML =
-        isHindi ? "नमस्ते, मैं <span>Saanu07</span> हूँ" : "Hi, I'm <span>Saanu07</span>";
-
-    document.getElementById("heroDesc").innerText =
-        isHindi ? "यूट्यूबर | टेक क्रिएटर | AI कंटेंट" : "YouTuber | Tech Creator | AI Content";
-
-    document.getElementById("aboutTitle").innerText =
-        isHindi ? "मेरे बारे में" : "About Me";
-
-    document.getElementById("aboutText").innerText =
-        isHindi
-        ? "मैं Saanu07 हूँ। मैं टेक्नोलॉजी, AI और क्रिएटिव कंटेंट पर YouTube वीडियो बनाता हूँ।"
-        : "I am Saanu07. I create YouTube videos related to technology, AI and creative content.";
-
-    document.getElementById("skillsTitle").innerText =
-        isHindi ? "मेरी स्किल्स" : "My Skills";
-
-    document.getElementById("contactTitle").innerText =
-        isHindi ? "संपर्क करें" : "Connect With Me";
-
-    document.querySelector(".lang-btn").innerText =
-        isHindi ? "English" : "हिंदी";
+  hindi = !hindi;
+  document.getElementById("aboutTitle").innerText =
+    hindi ? "मेरे बारे में" : "About Me";
+  document.getElementById("aboutText").innerText =
+    hindi
+      ? "मैं टेक और AI से जुड़ा कंटेंट बनाता हूँ।"
+      : "I am a content creator who makes tech, AI and creative videos.";
+  document.getElementById("contactTitle").innerText =
+    hindi ? "संपर्क करें" : "Connect With Me";
 }
